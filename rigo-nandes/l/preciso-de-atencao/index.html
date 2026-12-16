@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Preciso de Atenção · Rigo Nandes</title>
+<meta property="og:title" content="Preciso de Atenção · Rigo Nandes">
+<meta property="og:description" content="Ouvir no Spotify.">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32">
+<style>
+  :root{--bg:#0F0E0C;--cream:#F1EDE4;--punk:#E63B2E;--gold:#C9A227;--line:rgba(241,237,228,.14);}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--cream);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem;text-align:center;}
+  main{width:100%;max-width:360px;}
+  .cover{width:100%;aspect-ratio:1;border-radius:6px;overflow:hidden;border:1px solid var(--line);margin-bottom:1.4rem;background:#17140F;}
+  .cover.round{width:55%;margin-left:auto;margin-right:auto;border-radius:50%;}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block;}
+  h1{font-family:Georgia,'Times New Roman',serif;font-size:1.6rem;line-height:1.2;}
+  .artist{opacity:.7;margin:.2rem 0 1.4rem;font-size:.95rem;}
+  .play{display:block;width:100%;background:var(--punk);color:#fff;border:0;border-radius:999px;padding:1rem;
+    font-size:1.05rem;font-weight:600;cursor:pointer;text-decoration:none;}
+  .play:active{transform:scale(.98);}
+  .follow{display:block;width:100%;margin-top:.8rem;background:transparent;color:var(--cream);border:1px solid var(--gold);
+    border-radius:999px;padding:.85rem;font-size:.98rem;font-weight:600;text-decoration:none;}
+  .follow:active{transform:scale(.98);}
+  .alt{display:block;margin-top:1rem;font-size:.85rem;opacity:.65;color:var(--cream);}
+  .list{list-style:none;margin-top:1.6rem;text-align:left;border-top:1px solid var(--line);}
+  .list a{display:flex;justify-content:space-between;padding:.85rem .2rem;border-bottom:1px solid var(--line);
+    color:var(--cream);text-decoration:none;font-size:.98rem;}
+  .list a span{opacity:.5;}
+  #igtip{display:none;margin-top:1.2rem;padding:.8rem 1rem;border:1px solid var(--gold);border-radius:6px;font-size:.85rem;text-align:left;}
+  #igtip.show{display:block;}
+</style>
+</head>
+<body>
+<main>
+  <div class="cover"><img src="../../capa-preciso-de-atencao.png" alt="Capa de Preciso de Atenção"></div>
+  <h1>Preciso de Atenção</h1>
+  <p class="artist">Rigo Nandes</p>
+  <a id="play" class="play" href="https://open.spotify.com/track/64HTB0MpH9BEMI6SPQUR02">▶ Ouvir no Spotify</a>
+  <a id="follow" class="follow" href="https://open.spotify.com/artist/64lVQN4YGTVH1kWjzH3ihj">+ Seguir Rigo Nandes</a>
+  <a id="web" class="alt" href="https://open.spotify.com/track/64HTB0MpH9BEMI6SPQUR02">Abrir pelo navegador</a>
+  <div id="igtip">Dica: se não abrir o Spotify, toque nos três pontinhos no canto e escolha <b>Abrir no navegador</b>.</div>
+</main>
+
+<script>
+(function(){
+  var SLUG = "preciso-de-atencao";
+  var KIND = "track";      // "track" ou "artist"
+  var ID = "64HTB0MpH9BEMI6SPQUR02";
+  var ARTIST = "64lVQN4YGTVH1kWjzH3ihj";
+  var NAME = "Preciso de Aten\u00e7\u00e3o";
+  var WEB = "https://open.spotify.com/" + KIND + "/" + ID;
+  var WEB_ARTIST = "https://open.spotify.com/artist/" + ARTIST;
+  var ua = navigator.userAgent || "";
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
+  var inApp = /Instagram|FBAN|FBAV|musical_ly|TikTok|BytedanceWebview/i.test(ua);
+  var src = "";
+  try{ src = new URLSearchParams(location.search).get("s") || ""; }catch(e){}
+
+  // Contador grátis (GoatCounter). A origem (?s=) entra no título para separar story, bio, tiktok etc.
+  var GOAT = "rigonandes";
+  function count(path, title){
+    if(!GOAT) return;
+    try{
+      var u = "https://" + GOAT + ".goatcounter.com/count?p=" + encodeURIComponent(path) +
+              "&t=" + encodeURIComponent(title + (src ? " [" + src + "]" : "")) +
+              "&r=" + encodeURIComponent(document.referrer||"");
+      (new Image()).src = u;
+    }catch(e){}
+  }
+  count("/l/" + SLUG + "/view", NAME + " - abriu a pagina");
+  if(inApp) document.getElementById("igtip").className = "show";
+
+  function openSpotify(kind, id, web, label){
+    return function(e){
+      count("/l/" + SLUG + "/" + label, NAME + " - " + label);
+      if(isAndroid){
+        e.preventDefault();
+        location.href = "intent://" + kind + "/" + id + "#Intent;scheme=spotify;package=com.spotify.music;" +
+          "S.browser_fallback_url=" + encodeURIComponent(web) + ";end";
+      }else if(isIOS){
+        e.preventDefault();
+        var t = setTimeout(function(){ location.href = web; }, 1200);
+        document.addEventListener("visibilitychange", function(){ if(document.hidden) clearTimeout(t); });
+        location.href = "spotify:" + kind + ":" + id;
+      }
+      // desktop: segue o link normal
+    };
+  }
+  var play = document.getElementById("play");
+  if(play) play.addEventListener("click", openSpotify(KIND, ID, WEB, KIND === "track" ? "play" : "seguir"));
+  var fol = document.getElementById("follow");
+  if(fol) fol.addEventListener("click", openSpotify("artist", ARTIST, WEB_ARTIST, "seguir"));
+  var web = document.getElementById("web");
+  if(web) web.addEventListener("click", function(){ count("/l/" + SLUG + "/web", NAME + " - abriu no navegador"); });
+})();
+</script>
+</body>
+</html>
