@@ -30,6 +30,14 @@
   .list b{display:block;font-size:1rem;}
   .list small{display:block;color:var(--mute);font-size:.84rem;margin-top:.1rem;}
 .cover{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;margin-bottom:1.2rem;background:#222;}
+  .deck{position:relative;margin-bottom:3.6rem;}
+  .deck .cover{margin-bottom:0;}
+  .disc{position:absolute;left:50%;bottom:-46px;width:104px;height:104px;margin-left:-52px;border-radius:50%;box-shadow:0 0 0 6px var(--bg);transition:transform .15s;}
+  .disc:active{transform:scale(.94);}
+  .disc svg{display:block;width:100%;height:100%;}
+  .disc .g{transform-origin:52px 52px;animation:gira 3.2s linear infinite;}
+  @keyframes gira{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion:reduce){.disc .g{animation:none;}}
   .follow{display:flex;align-items:center;justify-content:center;gap:.6rem;margin-top:.8rem;border:1px solid var(--line);border-radius:999px;padding:.6rem 1rem;color:var(--cream);text-decoration:none;font-weight:600;}
   .follow img{width:32px;height:32px;border-radius:50%;}
   .alt{display:inline-block;margin-top:1.1rem;padding:.4rem;font-size:.88rem;color:var(--mute);}
@@ -40,10 +48,11 @@
 </head>
 <body>
 <main>
-  <img class="cover" src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000bebb3415778693d3a4c32eda0eb7" alt="Capa da playlist Rock de Colégio">
+  <div class="deck"><img class="cover" src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000bebb3415778693d3a4c32eda0eb7" alt="Capa da playlist Rock de Colégio">
+    <a class="disc" data-kind="playlist" data-id="0OgRwPyd3eI6f9X81vuSL4" data-ev="play-disco" aria-label="Tocar Rock de Colégio no Spotify" href="https://open.spotify.com/playlist/0OgRwPyd3eI6f9X81vuSL4"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="52" fill="#FF5A1F"/><g class="g" fill="none" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round"><path d="M52 7a45 45 0 0 1 45 45M52 97A45 45 0 0 1 7 52M52 15a37 37 0 0 1 37 37M52 89a37 37 0 0 1-37-37"/></g><circle cx="52" cy="52" r="28" fill="#0E0E0E"/><path d="M45 39.5v25L66 52z" fill="#F3EBDD" stroke="#F3EBDD" stroke-width="3" stroke-linejoin="round"/></svg></a></div>
   <h1>Rock de Colégio</h1>
   <p class="sub">CPM 22, Hateen, Dibob e punk BR</p>
-  <a class="play" data-kind="playlist" data-id="0OgRwPyd3eI6f9X81vuSL4" data-ev="play" href="https://open.spotify.com/playlist/0OgRwPyd3eI6f9X81vuSL4">▶ Ouvir no Spotify</a>
+  <a class="play" data-kind="playlist" data-id="0OgRwPyd3eI6f9X81vuSL4" data-ev="play" href="https://open.spotify.com/playlist/0OgRwPyd3eI6f9X81vuSL4">Ouvir no Spotify</a>
   <a class="follow" data-kind="user" data-id="31jau2qunguhhfahpnlb35d4iv7m" data-ev="seguir" href="https://open.spotify.com/user/31jau2qunguhhfahpnlb35d4iv7m"><img src="../../logo.png" alt="">Seguir Red Fox Records</a>
   <a class="alt" href="../perfil/?s=rock-de-colegio">Ver todas as playlists</a><br>
   <a class="alt" style="margin-top:0" id="web" href="https://open.spotify.com/playlist/0OgRwPyd3eI6f9X81vuSL4">Abrir pelo navegador</a>
