@@ -2,7 +2,7 @@
    Botão -> app do Spotify. Se não abrir, oferece levar esta página para o navegador do celular.
    Contagem no GoatCounter, sem cookies: /redfox/<página>/<evento>/<origem ?s=>
    Eventos: view, play, play-disco, play-capa, seguir, app-ok-<onde> (saiu para o app em até 4 s), app-preso-<onde> (continuou na página),
-   app-tarde-<onde> (já contado como preso, mas saiu depois, em até 60 s), instalar, navegador, web */
+   app-tarde-<onde> (já contado como preso, mas saiu depois, em até 60 s), instalar, navegador, web, youtube */
 (function(){
   var cfg = window.RF, ua = navigator.userAgent || "", src = "";
   var en = /^en/i.test(document.documentElement.lang);
@@ -70,5 +70,8 @@
         : "spotify:" + k + ":" + id;
     });
   });
+  // Botão do YouTube (só nas páginas que têm playlist lá): link normal, só conta o toque
+  var yt = document.getElementById("yt");
+  if(yt) yt.addEventListener("click", function(){ waiting = false; stuckAt = 0; count("youtube"); });
   web.addEventListener("click", function(){ waiting = false; stuckAt = 0; count("web"); });
 })();
