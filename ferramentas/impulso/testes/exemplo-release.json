@@ -1,0 +1,7 @@
+{
+ "tipo": "release",
+ "slug": "exemplo-lancamento",
+ "titulo": "Example release",
+ "frase": "Out soon. Hear it first.",
+ "capa": "../../logo.png"
+}
