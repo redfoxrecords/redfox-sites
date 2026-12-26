@@ -58,54 +58,7 @@
   <a class="alt" style="margin-top:0" id="web" href="https://open.spotify.com/playlist/4RAnEuUSR8ijZtuOggsBv1">Use the web player instead</a>
   <div id="igtip">Spotify didn't open? Tap the three dots in the corner, choose <b>Open in browser</b>, then tap Listen again.</div>
 </main>
-<script>
-(function(){
-  var BASE = "/redfox/goth-therapy/", NAME = "Goth Therapy";
-  var ua = navigator.userAgent || "", src = "";
-  var isAndroid = /Android/i.test(ua), isIOS = /iPhone|iPad|iPod/i.test(ua);
-  try{ src = new URLSearchParams(location.search).get("s") || ""; }catch(e){}
-  src = src.replace(/[^a-z0-9-]/gi, "").slice(0, 20);
-  var inApp = /Instagram/i.test(ua) ? "ig" : /FBAN|FBAV/i.test(ua) ? "fb" : /musical_ly|TikTok|BytedanceWebview/i.test(ua) ? "tt" : "browser";
-  var where = inApp + "-" + (isAndroid ? "android" : isIOS ? "ios" : "desktop");
-  // GoatCounter, sem cookies: mesmo painel dos links do Rigo; os da curadoria começam com /redfox/.
-  // Origem (?s=) no fim do caminho. Eventos: view, play, seguir, web, app-ok (saiu para o app), app-preso (continuou na página)
-  function count(ev){
-    try{
-      var p = BASE + ev + (src ? "/" + src : "");
-      (new Image()).src = "https://rigonandes.goatcounter.com/count?p=" + encodeURIComponent(p) +
-        "&t=" + encodeURIComponent(NAME + " - " + ev + (src ? " [" + src + "]" : "")) +
-        "&r=" + encodeURIComponent(document.referrer || "") + "&rnd=" + Math.random().toString(36).slice(2,8);
-    }catch(e){}
-  }
-  count("view");
-  var mobile = isAndroid || isIOS, webLink = document.getElementById("web"), tip = document.getElementById("igtip");
-  // No celular, o link para o site do Spotify (que pede login) só aparece se o app não abrir
-  if(mobile) webLink.style.display = "none";
-  var timer = null, waiting = false;
-  function left(){ if(!waiting) return; waiting = false; clearTimeout(timer); count("app-ok-" + where); }
-  document.addEventListener("visibilitychange", function(){ if(document.hidden) left(); });
-  window.addEventListener("pagehide", left);
-  document.querySelectorAll("a[data-id]").forEach(function(a){
-    a.addEventListener("click", function(e){
-      var k = a.getAttribute("data-kind"), id = a.getAttribute("data-id");
-      count(a.getAttribute("data-ev"));
-      if(!mobile) return;
-      e.preventDefault();
-      waiting = true; clearTimeout(timer);
-      // Nunca manda sozinho para o site do Spotify: se o app não abrir, mostra a ajuda
-      timer = setTimeout(function(){
-        if(!waiting) return; waiting = false;
-        count("app-preso-" + where);
-        webLink.href = a.href; webLink.style.display = "";
-        tip.className = "show"; tip.scrollIntoView({block:"nearest"});
-      }, 3500);
-      location.href = isAndroid
-        ? "intent://open.spotify.com/" + k + "/" + id + "#Intent;scheme=https;package=com.spotify.music;end"
-        : "spotify:" + k + ":" + id;
-    });
-  });
-  webLink.addEventListener("click", function(){ waiting = false; count("web"); });
-})();
-</script>
+<script>window.RF={base:"/redfox/goth-therapy/",name:"Goth Therapy"};</script>
+<script src="../abrir.js?v=1"></script>
 </body>
 </html>

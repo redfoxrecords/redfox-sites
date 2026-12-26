@@ -58,39 +58,7 @@
   <a class="alt" style="margin-top:0" id="web" href="https://open.spotify.com/playlist/5EjgLjqKz70tq25yECo2cT">Abrir pelo navegador</a>
   <div id="igtip">Se o Spotify não abrir, toque nos três pontinhos no canto e escolha <b>Abrir no navegador</b>.</div>
 </main>
-<script>
-(function(){
-  var BASE = "/redfox/saudade-em-fm/", NAME = "Saudade em FM";
-  var ua = navigator.userAgent || "", src = "";
-  var isAndroid = /Android/i.test(ua), isIOS = /iPhone|iPad|iPod/i.test(ua);
-  try{ src = new URLSearchParams(location.search).get("s") || ""; }catch(e){}
-  // GoatCounter: mesmo painel dos links do Rigo; os da curadoria começam com /redfox/. Origem do clique em ?s=
-  function count(ev){
-    try{
-      (new Image()).src = "https://rigonandes.goatcounter.com/count?p=" + encodeURIComponent(BASE + ev) +
-        "&t=" + encodeURIComponent(NAME + " - " + ev + (src ? " [" + src + "]" : "")) +
-        "&r=" + encodeURIComponent(document.referrer || "");
-    }catch(e){}
-  }
-  count("view");
-  if(/Instagram|FBAN|FBAV|musical_ly|TikTok|BytedanceWebview/i.test(ua)) document.getElementById("igtip").className = "show";
-  document.querySelectorAll("a[data-id]").forEach(function(a){
-    a.addEventListener("click", function(e){
-      var k = a.getAttribute("data-kind"), id = a.getAttribute("data-id"), web = a.href;
-      count(a.getAttribute("data-ev"));
-      if(isAndroid){
-        e.preventDefault();
-        location.href = "intent://" + k + "/" + id + "#Intent;scheme=spotify;package=com.spotify.music;S.browser_fallback_url=" + encodeURIComponent(web) + ";end";
-      }else if(isIOS){
-        e.preventDefault();
-        var t = setTimeout(function(){ location.href = web; }, 1200);
-        document.addEventListener("visibilitychange", function(){ if(document.hidden) clearTimeout(t); });
-        location.href = "spotify:" + k + ":" + id;
-      }
-    });
-  });
-  document.getElementById("web").addEventListener("click", function(){ count("web"); });
-})();
-</script>
+<script>window.RF={base:"/redfox/saudade-em-fm/",name:"Saudade em FM"};</script>
+<script src="../abrir.js?v=1"></script>
 </body>
 </html>
