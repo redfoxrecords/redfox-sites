@@ -1,4 +1,4 @@
-"""Impulso - leitura e diagnostico da divulgacao das playlists da Red Fox. Python puro, sem instalar nada.
+"""Impulso - leitura e diagnostico da divulgacao da Red Fox e do Rigo Nandes. Python puro, sem instalar nada.
 
   python impulso.py ler medicoes/AAAA-MM-DD-<playlist>.json    diagnostico na tela e em relatorios/
   python impulso.py pagina <config.json> <modelo.html> <saida.html>   monta a pagina de download gate ou aviso
@@ -144,22 +144,50 @@ def relatorio(m, cfg):
     return "\n".join(r)
 
 
+MARCAS = {
+    "redfox": {
+        "LANG": "en", "NOME": "Red Fox Records", "SITE": "https://redfoxberlin.rigoland.nl", "CONTADOR": "/redfox",
+        "ICONE": "../../logo.png", "PRIVACIDADE": "../../privacy/",
+        "CORES": "--bg:#0E0E0E;--fox:#FF5A1F;--no-botao:#0E0E0E;--cream:#F3EBDD;--mute:#A39B8E;--line:rgba(243,235,221,.16);",
+        "LETRA": "font-family:Anton,Impact,sans-serif;font-weight:400;font-size:2rem;line-height:1.15;text-transform:uppercase;",
+        "FONTES": '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">',
+        "T_EMAIL": "Your email", "T_EXEMPLO": "name@example.com", "T_PRIVACIDADE": "Privacy",
+        "T_NOVIDADES": "Also tell me about new Red Fox playlists and releases (optional).",
+        "T_APAGAR": "Delete your address any time with one tap.",
+        "download": ("Send me the download", "We email you a link to confirm, and the download starts there."),
+        "release": ("Tell me when it's out", "We email you once to confirm and once on release day."),
+    },
+    "rigo": {
+        "LANG": "pt-BR", "NOME": "Rigo Nandes", "SITE": "https://rigonandes.rigoland.nl", "CONTADOR": "/l",
+        "ICONE": "../../favicon-32.png", "PRIVACIDADE": "../../privacidade/",
+        "CORES": "--bg:#0F0E0C;--fox:#E63B2E;--no-botao:#fff;--cream:#F1EDE4;--mute:#A8A297;--line:rgba(241,237,228,.14);",
+        "LETRA": "font-family:Georgia,'Times New Roman',serif;font-size:1.7rem;line-height:1.2;",
+        "FONTES": "",
+        "T_EMAIL": "Seu e-mail", "T_EXEMPLO": "nome@exemplo.com", "T_PRIVACIDADE": "Privacidade",
+        "T_NOVIDADES": "Quero saber também das próximas músicas do Rigo Nandes (opcional).",
+        "T_APAGAR": "Dá para apagar seu e-mail com um toque quando quiser.",
+        "download": ("Quero baixar", "Você recebe um e-mail para confirmar, e o download começa ali."),
+        "release": ("Me avisa quando sair", "Você recebe um e-mail para confirmar e outro no dia do lançamento."),
+    },
+}
+
+
 def pagina(item, modelo):
-    release = item["tipo"] == "release"
+    marca = MARCAS.get(item.get("marca", "redfox"))
+    if not marca:
+        raise SystemExit("marca deve ser 'redfox' ou 'rigo'.")
     if item["tipo"] not in ("release", "download"):
         raise SystemExit("tipo deve ser 'download' ou 'release'.")
     if not re.fullmatch(r"[a-z0-9-]+", item["slug"]):
         raise SystemExit("slug: so letras minusculas, numeros e hifen.")
-    campos = {
-        "TITULO": item["titulo"], "FRASE": item["frase"], "CAPA": item["capa"], "SLUG": item["slug"],
-        "BOTAO": "Tell me when it's out" if release else "Send me the download",
-        "EXPLICA": "We email you once to confirm and once on release day." if release else "We email you a link to confirm, and the download starts there.",
-    }
-    for k, v in campos.items():
-        modelo = modelo.replace("{{%s}}" % k, html.escape(v, quote=True))
-    if "{{" in modelo:
-        raise SystemExit("Sobrou campo sem preencher no modelo.")
-    return modelo
+    botao, explica = marca[item["tipo"]]
+    crus = {k: v for k, v in marca.items() if isinstance(v, str)}  # textos nossos, sem escapar
+    textos = {"TITULO": item["titulo"], "FRASE": item["frase"], "CAPA": item["capa"], "SLUG": item["slug"], "BOTAO": botao, "EXPLICA": explica}
+    campos = {**crus, **{k: html.escape(v, quote=True) for k, v in textos.items()}}
+    faltam = set(re.findall(r"{{(\w+)}}", modelo)) - set(campos)
+    if faltam:
+        raise SystemExit(f"Campo sem preencher no modelo: {', '.join(sorted(faltam))}")
+    return re.sub(r"{{(\w+)}}", lambda m: campos[m[1]], modelo)
 
 
 def main(a):

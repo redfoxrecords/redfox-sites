@@ -7,7 +7,7 @@
   if(!ID) return;
   var en = /^en/i.test(document.documentElement.lang), loaded = false, box = null;
   var T = en ? {t:"May we use the Meta pixel?", d:"With your OK, we tell Meta you visited, so we can show you our playlists again on Instagram and Facebook. The page works the same without it.", y:"Accept", n:"Decline", p:"Privacy", c:"Privacy choices"}
-             : {t:"Podemos usar o pixel da Meta?", d:"Com o seu ok, avisamos a Meta que você passou por aqui, para mostrar nossas playlists de novo no Instagram e no Facebook. A página funciona igual sem isso.", y:"Aceitar", n:"Recusar", p:"Privacidade", c:"Escolhas de privacidade"};
+             : {t:"Podemos usar o pixel da Meta?", d:"Com o seu ok, avisamos a Meta que você passou por aqui, para mostrar nossa música de novo no Instagram e no Facebook. A página funciona igual sem isso.", y:"Aceitar", n:"Recusar", p:"Privacidade", c:"Escolhas de privacidade"};
   function read(){ try{ var v = JSON.parse(localStorage.getItem(KEY)); return v && Date.now() - v.at < MAX ? v.ok : null; }catch(e){ return null; } }
   function save(ok){ try{ localStorage.setItem(KEY, JSON.stringify({ok:ok, at:Date.now()})); }catch(e){} }
   function load(){
@@ -35,7 +35,7 @@
     var b = "flex:1;min-height:44px;border-radius:999px;border:1px solid #F3EBDD;background:transparent;color:#F3EBDD;font:600 1rem system-ui,sans-serif;cursor:pointer;";
     box = document.createElement("div");
     box.id = "rf-consent"; box.setAttribute("role", "region"); box.setAttribute("aria-label", T.t);
-    box.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:9;background:#1A1917;color:#F3EBDD;border-top:1px solid #FF5A1F;padding:.9rem 1.2rem 1rem;text-align:left;font:.88rem/1.4 system-ui,sans-serif;";
+    box.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:9;background:#1A1917;color:#F3EBDD;border-top:1px solid " + (window.RF_COR || "#FF5A1F") + ";padding:.9rem 1.2rem 1rem;text-align:left;font:.88rem/1.4 system-ui,sans-serif;";
     box.innerHTML = '<div style="max-width:460px;margin:auto"><b>' + T.t + '</b><p style="margin:.3rem 0 .7rem;color:#C9C0B2">' + T.d +
       ' <a style="color:inherit" href="' + (window.RF_PRIVACY || "../../privacy/") + '">' + T.p + '</a></p><div style="display:flex;gap:.7rem"><button type="button" data-ok="0" style="' + b + '">' + T.n + '</button><button type="button" data-ok="1" style="' + b + '">' + T.y + "</button></div></div>";
     box.querySelectorAll("button").forEach(function(x){ x.addEventListener("click", function(){ choose(x.getAttribute("data-ok") === "1"); }); });

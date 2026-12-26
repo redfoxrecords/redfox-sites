@@ -1,27 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{LANG}}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>{{TITULO}} · Red Fox Records</title>
-<meta property="og:title" content="{{TITULO}} · Red Fox Records">
+<title>{{TITULO}} · {{NOME}}</title>
+<meta property="og:title" content="{{TITULO}} · {{NOME}}">
 <meta property="og:description" content="{{FRASE}}">
 <meta property="og:image" content="{{CAPA}}">
-<link rel="icon" href="../../logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
+<link rel="icon" href="{{ICONE}}">
+{{FONTES}}
 <style>
-  :root{--bg:#0E0E0E;--fox:#FF5A1F;--cream:#F3EBDD;--mute:#A39B8E;--line:rgba(243,235,221,.16);}
+  :root{ {{CORES}} }
   *{box-sizing:border-box;margin:0;padding:0;}
   body{background:var(--bg);color:var(--cream);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
     min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.2rem 1.5rem;text-align:center;}
   main{width:100%;max-width:380px;}
   .logo{width:112px;height:112px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 1rem;background:var(--cream);}
-  h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:2rem;line-height:1.15;text-transform:uppercase;}
+  h1{ {{LETRA}} }
   .sub{color:var(--mute);margin:.35rem 0 1.3rem;font-size:1rem;}
-  .play{display:block;background:var(--fox);color:#0E0E0E;border-radius:999px;padding:1rem;font-size:1.08rem;font-weight:700;text-decoration:none;}
+  .play{display:block;background:var(--fox);color:var(--no-botao);border-radius:999px;padding:1rem;font-size:1.08rem;font-weight:700;text-decoration:none;}
   .play:active{transform:scale(.98);}
   h2{font-size:.95rem;font-weight:600;color:var(--mute);margin:1.7rem 0 .4rem;text-align:left;}
   .list{list-style:none;text-align:left;border-top:1px solid var(--line);}
@@ -65,21 +63,21 @@
   <img class="art" src="{{CAPA}}" alt="">
   <h1>{{TITULO}}</h1>
   <p class="sub">{{FRASE}}</p>
-  <form method="post" action="https://redfoxberlin.rigoland.nl/api/gate.php">
+  <form method="post" action="{{SITE}}/api/gate.php">
     <input type="hidden" name="acao" value="pedir"><input type="hidden" name="slug" value="{{SLUG}}">
     <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
-    <label for="email">Your email</label>
-    <input id="email" type="email" name="email" required autocomplete="email" placeholder="name@example.com">
-    <label class="check"><input type="checkbox" name="novidades" value="1"><span>Also tell me about new Red Fox playlists and releases (optional).</span></label>
+    <label for="email">{{T_EMAIL}}</label>
+    <input id="email" type="email" name="email" required autocomplete="email" placeholder="{{T_EXEMPLO}}">
+    <label class="check"><input type="checkbox" name="novidades" value="1"><span>{{T_NOVIDADES}}</span></label>
     <button class="play">{{BOTAO}}</button>
   </form>
-  <p class="fine">{{EXPLICA}} Delete your address any time with one tap. <a href="../../privacy/">Privacy</a></p>
+  <p class="fine">{{EXPLICA}} {{T_APAGAR}} <a href="{{PRIVACIDADE}}">{{T_PRIVACIDADE}}</a></p>
 </main>
 <script>
-/* Contagem sem cookies: /redfox/gate-{{SLUG}}/view e /pedir, com a origem ?s= */
+/* Contagem sem cookies: {{CONTADOR}}/gate-{{SLUG}}/view e /pedir, com a origem ?s= */
 (function(){
   var src = (new URLSearchParams(location.search).get("s") || "").replace(/[^a-z0-9-]/gi, "").slice(0, 24);
-  function count(ev){ (new Image()).src = "https://rigonandes.goatcounter.com/count?p=" + encodeURIComponent("/redfox/gate-{{SLUG}}/" + ev + (src ? "/" + src : "")) + "&rnd=" + Math.random().toString(36).slice(2, 8); }
+  function count(ev){ (new Image()).src = "https://rigonandes.goatcounter.com/count?p=" + encodeURIComponent("{{CONTADOR}}/gate-{{SLUG}}/" + ev + (src ? "/" + src : "")) + "&rnd=" + Math.random().toString(36).slice(2, 8); }
   count("view");
   document.querySelector("form").addEventListener("submit", function(){ count("pedir"); });
 })();

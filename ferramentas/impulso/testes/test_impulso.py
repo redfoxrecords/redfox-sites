@@ -30,4 +30,13 @@ class T(unittest.TestCase):
     def test_pagina_escapa(self):
         p = i.pagina(dict(tipo="download", slug="x", titulo='<b>"', frase="f", capa="c"), "{{TITULO}}{{SLUG}}")
         self.assertEqual(p, "&lt;b&gt;&quot;x")
+    def test_cada_marca_com_a_sua_cara(self):
+        mod = "{{LANG}}|{{SITE}}|{{BOTAO}}|{{CONTADOR}}|{{T_NOVIDADES}}"
+        it = dict(tipo="release", slug="x", titulo="t", frase="f", capa="c")
+        rf, rn = i.pagina(it, mod), i.pagina({**it, "marca": "rigo"}, mod)
+        self.assertIn("redfoxberlin", rf); self.assertNotIn("Rigo", rf)
+        self.assertIn("rigonandes", rn); self.assertIn("Me avisa", rn); self.assertNotIn("Red Fox", rn)
+        with self.assertRaises(SystemExit): i.pagina({**it, "marca": "outra"}, mod)
+    def test_campo_desconhecido_para(self):
+        with self.assertRaises(SystemExit): i.pagina(dict(tipo="download", slug="x", titulo="t", frase="f", capa="c"), "{{NADA}}")
 unittest.main()
