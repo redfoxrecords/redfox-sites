@@ -141,11 +141,13 @@
   .stat b{display:block; font-family:'Anton',sans-serif; font-size:1.6rem; color:var(--fox);}
   .stat span{font-size:.75rem; text-transform:uppercase; letter-spacing:1px;}
 
+  .as-of{font-size:.7rem; margin-top:.8rem; opacity:.75;}
+
   /* releases */
   #releases{background:var(--ink); color:var(--paper);}
   #releases .kicker{color:var(--toner);}
   .release-grid{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1.5rem; margin-top:2rem;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:1.5rem; margin-top:2rem;
   }
   .release{
     background:var(--paper); color:var(--ink); border:3px solid var(--paper);
@@ -158,6 +160,7 @@
   .release .cover img{width:100%; height:100%; object-fit:cover; display:block;}
   .release h3{font-size:1.1rem;}
   .release p{font-size:.8rem; margin-top:.3rem; opacity:.85;}
+  .release .fresh{font-size:.7rem; text-transform:uppercase; letter-spacing:.5px; color:var(--teal); font-weight:700; opacity:1;}
   .release a{font-size:.75rem; text-decoration:underline; display:inline-block; margin-top:.6rem;}
 
   /* artists */
@@ -207,7 +210,7 @@
 
   /* artist picks */
   #picks .picks-grid{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.5rem; margin-top:2rem;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1.5rem; margin-top:2rem;
   }
   .pick{border:2px dashed var(--ink); padding:1.3rem;}
   .pick .pick-cover{
@@ -286,10 +289,12 @@
         </div>
         <div>
           <div class="stat-row">
-            <div class="stat"><b>1.6K+</b><span>flagship playlist followers</span></div>
-            <div class="stat"><b>3</b><span>editorial playlists</span></div>
+            <div class="stat"><b>8.2K+</b><span>playlist followers</span></div>
+            <div class="stat"><b>6</b><span>editorial playlists</span></div>
+            <div class="stat"><b>482</b><span>hand-picked tracks</span></div>
             <div class="stat"><b>DE/BR</b><span>Berlin · Brazil</span></div>
           </div>
+          <p class="as-of">Read from Spotify on 27 Dec 2026.</p>
         </div>
       </div>
     </div>
@@ -300,24 +305,51 @@
       <p class="kicker">Curation</p>
       <h2 class="section-title">Playlists</h2>
       <div class="release-grid">
+        <!-- Números lidos no Spotify em 27/12/2026: seguidores, faixas e mês da última faixa adicionada. Ao atualizar, mudar também os totais em "About". -->
         <div class="release">
-          <span class="flag-badge">Flagship · 1.6K+ followers</span>
-          <div class="cover"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da843a30e843fbe5f71f69da6406" alt="Rock Brasileiro 2000s playlist cover"></div>
+          <span class="flag-badge">Flagship · 4.4K+ followers</span>
+          <div class="cover"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da843a30e843fbe5f71f69da6406" alt="Rock Brasileiro 2000s playlist cover" loading="lazy"></div>
           <h3>Rock Brasileiro 2000s</h3>
+          <p class="fresh">83 tracks · updated Dec 2026</p>
           <p>Brazilian rock from the 2000s and the new generation carrying that sound forward. Charlie Brown Jr., CPM 22, Raimundos, Skank and independent discoveries.</p>
           <a data-playlist="1PaSvvdqt8kBBbMGPSeL6E" data-ev="playlist-rock-brasileiro" href="https://open.spotify.com/playlist/1PaSvvdqt8kBBbMGPSeL6E" target="_blank" rel="noopener">Listen on Spotify →</a>
         </div>
         <div class="release">
-          <div class="cover"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da849270360548551695b208e9a0" alt="Saudade em FM playlist cover"></div>
+          <span class="flag-badge">3.6K+ followers</span>
+          <div class="cover"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000bebb3415778693d3a4c32eda0eb7" alt="Rock de Colégio playlist cover" loading="lazy"></div>
+          <h3>Rock de Colégio</h3>
+          <p class="fresh">72 tracks · updated Dec 2026</p>
+          <p>Brazilian pop punk and melodic punk, from the 2000s to now. CPM 22, Hateen, Dibob, Forfun, Fresno and new bands.</p>
+          <a data-playlist="0OgRwPyd3eI6f9X81vuSL4" data-ev="playlist-rock-de-colegio" href="https://open.spotify.com/playlist/0OgRwPyd3eI6f9X81vuSL4" target="_blank" rel="noopener">Listen on Spotify →</a>
+        </div>
+        <div class="release">
+          <div class="cover"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da845b32c2ef03fb770702448648" alt="Goth Therapy playlist cover" loading="lazy"></div>
+          <h3>Goth Therapy</h3>
+          <p class="fresh">57 tracks · updated Nov 2026</p>
+          <p>Post-punk, darkwave and coldwave. Like the weather in Berlin.</p>
+          <a data-playlist="4RAnEuUSR8ijZtuOggsBv1" data-ev="playlist-goth" href="https://open.spotify.com/playlist/4RAnEuUSR8ijZtuOggsBv1" target="_blank" rel="noopener">Listen on Spotify →</a>
+        </div>
+        <div class="release">
+          <span class="flag-badge">New</span>
+          <div class="cover"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000d72c47d255f0d464998200c00255" alt="Neon Therapy playlist cover" loading="lazy"></div>
+          <h3>Neon Therapy</h3>
+          <p class="fresh">120 tracks · updated Dec 2026</p>
+          <p>80s synth-pop and new wave meet 90s eurodance. Pet Shop Boys, Depeche Mode, Eurythmics, Corona, Ace of Base.</p>
+          <a data-playlist="500AdIJxpQNirOqTBVKgZO" data-ev="playlist-neon" href="https://open.spotify.com/playlist/500AdIJxpQNirOqTBVKgZO" target="_blank" rel="noopener">Listen on Spotify →</a>
+        </div>
+        <div class="release">
+          <div class="cover"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da849270360548551695b208e9a0" alt="Saudade em FM playlist cover" loading="lazy"></div>
           <h3>Saudade em FM</h3>
+          <p class="fresh">90 tracks · updated Nov 2026</p>
           <p>Brazilian pop rock from the 80s to today. Familiar choruses, overlooked songs and a new generation joining the story.</p>
           <a data-playlist="5EjgLjqKz70tq25yECo2cT" data-ev="playlist-saudade" href="https://open.spotify.com/playlist/5EjgLjqKz70tq25yECo2cT" target="_blank" rel="noopener">Listen on Spotify →</a>
         </div>
         <div class="release">
-          <div class="cover"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da845b32c2ef03fb770702448648" alt="Goth Therapy playlist cover"></div>
-          <h3>Goth Therapy</h3>
-          <p>Post-punk, darkwave and coldwave. Like the weather in Berlin.</p>
-          <a data-playlist="4RAnEuUSR8ijZtuOggsBv1" data-ev="playlist-goth" href="https://open.spotify.com/playlist/4RAnEuUSR8ijZtuOggsBv1" target="_blank" rel="noopener">Listen on Spotify →</a>
+          <div class="cover"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000bebb8f46aad89ef52a5d9b704d62" alt="Cicatrizes em Alto Volume playlist cover" loading="lazy"></div>
+          <h3>Cicatrizes em Alto Volume</h3>
+          <p class="fresh">60 tracks · updated Nov 2026</p>
+          <p>Emotional Brazilian rock, made to hurt, breathe and move on. Nenhum de Nós, NX Zero and discoveries that deserve to go further.</p>
+          <a data-playlist="4QzBD3R42Ub6NBPRk8jsed" data-ev="playlist-cicatrizes" href="https://open.spotify.com/playlist/4QzBD3R42Ub6NBPRk8jsed" target="_blank" rel="noopener">Listen on Spotify →</a>
         </div>
       </div>
     </div>
