@@ -211,13 +211,14 @@
   }
   .pick{border:2px dashed var(--ink); padding:1.3rem;}
   .pick .pick-cover{
-    aspect-ratio:1/1; margin-bottom:1rem; border:2px solid var(--ink); overflow:hidden;
+    display:block; aspect-ratio:1/1; margin-bottom:1rem; border:2px solid var(--ink); overflow:hidden;
   }
   .pick .pick-cover img{width:100%; height:100%; object-fit:cover; display:block;}
   .pick h3{font-size:1.05rem; text-transform:none; letter-spacing:0;}
   .pick .genre{font-size:.7rem; letter-spacing:1px; text-transform:uppercase; color:var(--fox); margin-top:.3rem; display:block;}
   .pick p{font-size:.85rem; margin-top:.6rem; opacity:.85;}
-  .pick a{font-size:.75rem; text-decoration:underline; display:inline-block; margin-top:.7rem;}
+  .pick a:not(.pick-cover){font-size:.75rem; text-decoration:underline; display:inline-block; margin-top:.7rem;}
+  .open-tip{font-size:.75rem; margin-top:.7rem; border-left:4px solid var(--fox); padding-left:.6rem;}
 
   /* submission note */
   .sub-note{
@@ -304,19 +305,19 @@
           <div class="cover"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da843a30e843fbe5f71f69da6406" alt="Rock Brasileiro 2000s playlist cover"></div>
           <h3>Rock Brasileiro 2000s</h3>
           <p>Brazilian rock from the 2000s and the new generation carrying that sound forward. Charlie Brown Jr., CPM 22, Raimundos, Skank and independent discoveries.</p>
-          <a href="https://open.spotify.com/playlist/1PaSvvdqt8kBBbMGPSeL6E?si=2d27a6d612be45bf" target="_blank" rel="noopener">Listen on Spotify →</a>
+          <a data-playlist="1PaSvvdqt8kBBbMGPSeL6E" data-ev="playlist-rock-brasileiro" href="https://open.spotify.com/playlist/1PaSvvdqt8kBBbMGPSeL6E" target="_blank" rel="noopener">Listen on Spotify →</a>
         </div>
         <div class="release">
           <div class="cover"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da849270360548551695b208e9a0" alt="Saudade em FM playlist cover"></div>
           <h3>Saudade em FM</h3>
           <p>Brazilian pop rock from the 80s to today. Familiar choruses, overlooked songs and a new generation joining the story.</p>
-          <a href="https://open.spotify.com/playlist/5EjgLjqKz70tq25yECo2cT?si=5fe3863072c54383" target="_blank" rel="noopener">Listen on Spotify →</a>
+          <a data-playlist="5EjgLjqKz70tq25yECo2cT" data-ev="playlist-saudade" href="https://open.spotify.com/playlist/5EjgLjqKz70tq25yECo2cT" target="_blank" rel="noopener">Listen on Spotify →</a>
         </div>
         <div class="release">
           <div class="cover"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da845b32c2ef03fb770702448648" alt="Goth Therapy playlist cover"></div>
           <h3>Goth Therapy</h3>
           <p>Post-punk, darkwave and coldwave. Like the weather in Berlin.</p>
-          <a href="https://open.spotify.com/playlist/4RAnEuUSR8ijZtuOggsBv1?si=74d2627690ce460a" target="_blank" rel="noopener">Listen on Spotify →</a>
+          <a data-playlist="4RAnEuUSR8ijZtuOggsBv1" data-ev="playlist-goth" href="https://open.spotify.com/playlist/4RAnEuUSR8ijZtuOggsBv1" target="_blank" rel="noopener">Listen on Spotify →</a>
         </div>
       </div>
     </div>
@@ -329,6 +330,13 @@
       <!-- More picks can be added here as artists get featured. -->
       <div class="picks-grid">
         <div class="pick">
+          <a class="pick-cover" data-playlist="4RAnEuUSR8ijZtuOggsBv1" data-track="1r47ReYHob6JVFhhf7fP32" data-ev="pick-reflection-black" href="https://open.spotify.com/playlist/4RAnEuUSR8ijZtuOggsBv1?highlight=spotify:track:1r47ReYHob6JVFhhf7fP32" target="_blank" rel="noopener" aria-label="Listen to Reflection Black in Goth Therapy on Spotify"><img src="https://i.scdn.co/image/ab6761610000e5ebb72ab2d3878e3d3c241f5cdb" alt="Reflection Black artist photo"></a>
+          <h3>Reflection Black — Wonders of Night</h3>
+          <span class="genre">Greece · Gothic Rock / Post-Punk</span>
+          <p>Cold synths, deliberate guitars and an ode to Nyx, straight out of Athens. You'll find it in our Goth Therapy playlist.</p>
+          <a data-playlist="4RAnEuUSR8ijZtuOggsBv1" data-track="1r47ReYHob6JVFhhf7fP32" data-ev="pick-reflection-black" href="https://open.spotify.com/playlist/4RAnEuUSR8ijZtuOggsBv1?highlight=spotify:track:1r47ReYHob6JVFhhf7fP32" target="_blank" rel="noopener">Listen in Goth Therapy →</a>
+        </div>
+        <div class="pick">
           <div class="pick-cover"><img src="https://i.scdn.co/image/ab67616d0000b273189a5d3d0272022efe443113" alt="AURA... artist photo"></div>
           <h3>AURA... — Objetos Mudos</h3>
           <span class="genre">Brazil · Indie / Post-Grunge</span>
@@ -336,25 +344,18 @@
           <a href="https://open.spotify.com/artist/7GfAuKw34g8OIW3YOHxwVM" target="_blank" rel="noopener">Listen →</a>
         </div>
         <div class="pick">
-          <div class="pick-cover"><img src="https://i.scdn.co/image/ab6761610000e5eb2366a96a701963429ff67c95" alt="Signo Solar artist photo"></div>
-          <h3>Signo Solar — Brilhar a Minha Estrela (Dá Mais Um)</h3>
+          <a class="pick-cover" data-playlist="5EjgLjqKz70tq25yECo2cT" data-track="4ibpC2o6WI9uGrHbSaRojg" data-ev="pick-signo-solar" href="https://open.spotify.com/playlist/5EjgLjqKz70tq25yECo2cT?highlight=spotify:track:4ibpC2o6WI9uGrHbSaRojg" target="_blank" rel="noopener" aria-label="Listen to Signo Solar in Saudade em FM on Spotify"><img src="https://i.scdn.co/image/ab6761610000e5eb2366a96a701963429ff67c95" alt="Signo Solar artist photo"></a>
+          <h3>Signo Solar — Minha História</h3>
           <span class="genre">Brazil · Pop Rock</span>
           <p>Anthemic hooks and radio-ready choruses, squarely in the Brazilian pop rock tradition.</p>
-          <a href="https://open.spotify.com/artist/4iXn2pi4sVdcbzLoYrx3wl" target="_blank" rel="noopener">Listen →</a>
+          <a data-playlist="5EjgLjqKz70tq25yECo2cT" data-track="4ibpC2o6WI9uGrHbSaRojg" data-ev="pick-signo-solar" href="https://open.spotify.com/playlist/5EjgLjqKz70tq25yECo2cT?highlight=spotify:track:4ibpC2o6WI9uGrHbSaRojg" target="_blank" rel="noopener">Listen in Saudade em FM →</a>
         </div>
         <div class="pick">
-          <div class="pick-cover"><img src="https://i.scdn.co/image/ab67616100005174c348361a00e069d8e06349a6" alt="Fumaça Urbana artist photo"></div>
+          <a class="pick-cover" data-playlist="1PaSvvdqt8kBBbMGPSeL6E" data-track="3mBRxN5K33tNZteVNo3Tr7" data-ev="pick-fumaca-urbana" href="https://open.spotify.com/playlist/1PaSvvdqt8kBBbMGPSeL6E?highlight=spotify:track:3mBRxN5K33tNZteVNo3Tr7" target="_blank" rel="noopener" aria-label="Listen to Fumaça Urbana in Rock Brasileiro 2000s on Spotify"><img src="https://i.scdn.co/image/ab67616100005174c348361a00e069d8e06349a6" alt="Fumaça Urbana artist photo"></a>
           <h3>Fumaça Urbana — Gol</h3>
           <span class="genre">Brazil · Samba-Surf-Rock</span>
           <p>A self-described genre blend that shouldn't work on paper and does — already sitting in our Rock Brasileiro 2000s playlist.</p>
-          <a href="https://open.spotify.com/artist/3zQOGDpQ0B6nWvvdplQXMm" target="_blank" rel="noopener">Listen →</a>
-        </div>
-        <div class="pick">
-          <div class="pick-cover"><img src="https://i.scdn.co/image/ab676161000051740e4b18a19e3ff667606170a5" alt="SUDANO artist photo"></div>
-          <h3>SUDANO — Estatística</h3>
-          <span class="genre">Brazil · Emo / Alt Rock</span>
-          <p>Raw, direct songwriting from the new wave of Brazilian emo and alt rock — also featured in Rock Brasileiro 2000s.</p>
-          <a href="https://open.spotify.com/artist/68623DAXYc987yzQCIi21P" target="_blank" rel="noopener">Listen →</a>
+          <a data-playlist="1PaSvvdqt8kBBbMGPSeL6E" data-track="3mBRxN5K33tNZteVNo3Tr7" data-ev="pick-fumaca-urbana" href="https://open.spotify.com/playlist/1PaSvvdqt8kBBbMGPSeL6E?highlight=spotify:track:3mBRxN5K33tNZteVNo3Tr7" target="_blank" rel="noopener">Listen in Rock Brasileiro 2000s →</a>
         </div>
       </div>
     </div>
@@ -423,6 +424,34 @@
     });
   }, { rootMargin: '-45% 0px -45% 0px' });
   sections.forEach(s => obs.observe(s));
+
+  // Links de playlist (e música destacada dentro dela): abrem no app do Spotify.
+  // Dentro do Instagram/Facebook/TikTok o site do Spotify pede login, então lá só tentamos o app.
+  // Conta o toque no GoatCounter, sem cookies: /redfox/site/<evento>
+  (function(){
+    const ua = navigator.userAgent || '';
+    const isAndroid = /Android/i.test(ua), isIOS = /iPhone|iPad|iPod/i.test(ua);
+    const inApp = /Instagram|FBAN|FBAV|FB_IAB|musical_ly|TikTok|Bytedance/i.test(ua);
+    document.querySelectorAll('a[data-playlist]').forEach(a => a.addEventListener('click', e => {
+      const ev = a.dataset.ev;
+      new Image().src = 'https://rigonandes.goatcounter.com/count?p=' + encodeURIComponent('/redfox/site/' + ev) +
+        '&t=' + encodeURIComponent('Site Red Fox - ' + ev) + '&rnd=' + Math.random().toString(36).slice(2, 8);
+      if (!isAndroid && !(isIOS && inApp)) return; // computador e Safari: o link normal já abre certo
+      e.preventDefault();
+      const path = 'playlist/' + a.dataset.playlist + (a.dataset.track ? '?highlight=spotify:track:' + a.dataset.track : '');
+      if (inApp) setTimeout(() => {
+        if (document.hidden || a.parentNode.querySelector('.open-tip')) return;
+        const tip = document.createElement('p');
+        tip.className = 'open-tip';
+        tip.textContent = "Spotify didn't open? Tap the three dots in the corner, choose Open in browser, then tap Listen again.";
+        a.parentNode.appendChild(tip);
+      }, 3000);
+      location.href = isAndroid
+        ? 'intent://open.spotify.com/' + path + '#Intent;scheme=https;package=com.spotify.music;' +
+          (inApp ? '' : 'S.browser_fallback_url=' + encodeURIComponent('https://open.spotify.com/' + path) + ';') + 'end'
+        : 'spotify:playlist:' + a.dataset.playlist;
+    }));
+  })();
 </script>
 </body>
 </html>
