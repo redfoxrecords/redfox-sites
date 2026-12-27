@@ -143,6 +143,14 @@
 
   .as-of{font-size:.7rem; margin-top:.8rem; opacity:.75;}
 
+  /* how we curate */
+  .curate{margin-top:3rem;}
+  .curate h3{font-size:1.5rem;}
+  .curate-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); gap:1.5rem; margin-top:1.2rem;}
+  .curate-item{border-top:4px solid var(--fox); padding-top:.9rem;}
+  .curate-item h4{font-size:.9rem; text-transform:uppercase; letter-spacing:.5px;}
+  .curate-item p{font-size:.85rem; margin-top:.5rem;}
+
   /* releases */
   #releases{background:var(--ink); color:var(--paper);}
   #releases .kicker{color:var(--toner);}
@@ -295,6 +303,28 @@
             <div class="stat"><b>DE/BR</b><span>Berlin · Brazil</span></div>
           </div>
           <p class="as-of">Read from Spotify on 27 Dec 2026.</p>
+        </div>
+      </div>
+      <!-- Só entra aqui o que fazemos e dá para comprovar. Não escrever "zero IA" nem citar selo de terceiros. -->
+      <div class="curate">
+        <h3>How we curate</h3>
+        <div class="curate-grid">
+          <div class="curate-item">
+            <h4>Screened for AI</h4>
+            <p>We check new tracks for signs of AI-generated music before they go in: Deezer's AI label, the credits and traces of a real band. If a track is labelled as AI-made, it stays out.</p>
+          </div>
+          <div class="curate-item">
+            <h4>Spots are not for sale</h4>
+            <p>Nobody can pay to get into a playlist. A track gets in because it fits the ones around it.</p>
+          </div>
+          <div class="curate-item">
+            <h4>Looked after</h4>
+            <p>Tracks come and go, and the running order is deliberate. Each playlist below shows when it was last updated.</p>
+          </div>
+          <div class="curate-item">
+            <h4>Open to check</h4>
+            <p>Follower and track counts come straight from Spotify, with the date we read them. Open any playlist and compare.</p>
+          </div>
         </div>
       </div>
     </div>
