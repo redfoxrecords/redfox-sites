@@ -185,7 +185,9 @@
   #contact{background:var(--fox); color:var(--paper);}
   #contact .kicker{color:var(--ink);}
   #contact h2{color:var(--paper);}
-  .contact-links{display:flex; gap:1.2rem; flex-wrap:wrap; margin-top:1.5rem;}
+  .submit-btn{font-size:1.25rem; border-color:var(--paper);}
+  .submit-btn:hover{background:var(--paper); color:var(--ink); border-color:var(--paper);}
+  .contact-links{display:flex; gap:1.2rem; flex-wrap:wrap; margin-top:.8rem;}
   .contact-links a{
     background:var(--ink); color:var(--paper); text-decoration:none;
     padding:.7rem 1.2rem; font-size:.85rem; text-transform:uppercase; letter-spacing:1px;
@@ -281,7 +283,7 @@
       <p class="hero-sub">Red Fox Records is an independent music curation project connecting Brazilian music, alternative scenes and emerging artists through carefully built Spotify playlists.</p>
       <div class="hero-cta">
         <a class="btn" href="#releases">Explore playlists</a>
-        <a class="btn outline" href="#contact">Submit music</a>
+        <a class="btn outline" href="submit/">Submit music</a>
       </div>
     </div>
   </section>
@@ -432,7 +434,10 @@
       <h2 class="section-title">Submit your music</h2>
       <p style="max-width:520px;">Independent artists are welcome. We listen to every submission and select tracks according to each playlist's editorial direction.</p>
       <p style="max-width:520px; margin-top:.8rem; font-weight:bold;">Submission is free. Placement is never sold or guaranteed.</p>
-      <p style="max-width:520px; margin-top:.8rem;">Send us a streaming link and a short introduction via Instagram or email.</p>
+      <p style="max-width:520px; margin-top:.8rem;">Tell us who you are and paste a link to one song. It takes about two minutes.</p>
+      <!-- O formulário recebe só no Uberspace (submit/send.php); a página também abre pelo GitHub Pages e envia para lá. -->
+      <div class="hero-cta"><a class="btn submit-btn" href="submit/">Send your song →</a></div>
+      <p style="margin-top:2rem;">Or find us here:</p>
       <div class="contact-links">
         <a href="mailto:curadoria@rigoland.nl">Email</a>
         <a href="https://instagram.com/redfox.berlin" target="_blank" rel="noopener">Instagram</a>

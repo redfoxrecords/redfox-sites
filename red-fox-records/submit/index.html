@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Submit your music · Red Fox Records</title>
+<meta name="description" content="Send your song to Red Fox Records. Submission is free. Placement is never sold or guaranteed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#EDE6D6;--paper-dark:#E2D9C4;--ink:#1A1610;--fox:#C1440E;--teal:#3E6259;--toner:#E8B93E;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:'Space Mono',monospace; line-height:1.5;
+    background-image:radial-gradient(circle, rgba(26,22,16,0.06) 1px, transparent 1px); background-size:6px 6px;
+  }
+  h1,h2{font-family:'Anton',sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:.5px;}
+  a{color:inherit;}
+  [hidden]{display:none !important;}
+  html[lang="en"] [data-l="pt"], html[lang="pt-BR"] [data-l="en"]{display:none !important;}
+  :focus-visible{outline:3px solid var(--teal); outline-offset:3px;}
+
+  header{background:var(--ink); border-bottom:4px solid var(--fox);}
+  .bar{max-width:1100px; margin:0 auto; padding:.9rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem;}
+  .logo{display:flex; align-items:center; gap:.6rem; font-family:'Anton',sans-serif; color:var(--paper); font-size:1.3rem; text-decoration:none;}
+  .logo img{width:38px; height:38px; border-radius:50%; border:2px solid var(--toner); object-fit:cover;}
+  .logo b{font-weight:400; color:var(--fox);}
+  .langs{display:flex; border:2px solid var(--paper);}
+  .langs button{font:700 .8rem 'Space Mono',monospace; background:none; color:var(--paper); border:0; padding:.6rem .8rem; cursor:pointer;}
+  .langs button[aria-pressed="true"]{background:var(--paper); color:var(--ink);}
+  .langs button:focus-visible{outline-color:var(--toner);}
+
+  main{max-width:1100px; margin:0 auto; padding:3.5rem 1.25rem 5rem; display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:3rem; align-items:start;}
+  h1{font-size:clamp(2.6rem,6vw,4.2rem); line-height:1.02;}
+  h1 em{font-style:normal; color:var(--fox);}
+  .intro p{margin-top:1.2rem; max-width:44ch;}
+  .intro .free{border-left:4px solid var(--teal); padding-left:1rem; font-weight:700;}
+  .intro .small{font-size:.85rem;}
+
+  .sheet{position:relative; background:var(--paper-dark); border:3px solid var(--ink); box-shadow:8px 8px 0 var(--ink); padding:2.4rem 2rem 2rem;}
+  .sheet::before{content:""; position:absolute; top:-18px; left:50%; width:150px; height:34px; margin-left:-75px; background:var(--toner); opacity:.9; transform:rotate(-2deg); box-shadow:0 2px 4px rgba(0,0,0,.25);}
+  .f{margin-bottom:1.4rem;}
+  label.t{display:block; font-weight:700; margin-bottom:.35rem;}
+  .hint{display:block; font-size:.8rem; margin-bottom:.45rem;}
+  input[type=text],input[type=email],textarea{
+    width:100%; font:1rem/1.45 'Space Mono',monospace; color:var(--ink);
+    background:var(--paper); border:2px solid var(--ink); border-radius:0; padding:.75rem .8rem;
+  }
+  textarea{resize:vertical; min-height:9rem;}
+  #social{min-height:5rem;}
+  [aria-invalid="true"]{border-color:#A3260B !important; box-shadow:inset 5px 0 0 #A3260B;}
+  .err{display:block; color:#8E1F08; font-size:.85rem; font-weight:700; margin-top:.35rem;}
+  .check{display:flex; gap:.75rem; align-items:flex-start; cursor:pointer; font-size:.9rem;}
+  .check input{flex:0 0 auto; width:24px; height:24px; accent-color:var(--fox);}
+  .trap{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
+  .send{
+    width:100%; font:400 1.2rem 'Anton',sans-serif; text-transform:uppercase; letter-spacing:.5px;
+    background:var(--ink); color:var(--paper); border:3px solid var(--ink); padding:.95rem 1.5rem; cursor:pointer;
+    transition:background .12s ease;
+  }
+  .send:hover{background:var(--fox); border-color:var(--fox);}
+  .send[disabled]{background:#5F5747; border-color:#5F5747; cursor:default;}
+  .legal{font-size:.8rem; margin-top:1rem;}
+  #problem{border:2px solid #A3260B; background:var(--paper); padding:.9rem 1rem; margin-bottom:1.2rem; font-weight:700; font-size:.9rem;}
+  #done h2{font-size:2.2rem; line-height:1.1;}
+  #done p{margin-top:1rem;}
+  #done .send{display:block; text-align:center; text-decoration:none; margin-top:1.6rem;}
+
+  footer{background:var(--ink); color:var(--paper-dark); text-align:center; padding:1.5rem; font-size:.75rem; letter-spacing:1px;}
+  @media (max-width:800px){
+    main{grid-template-columns:minmax(0,1fr); padding-top:2.5rem; gap:2.8rem;}
+    .sheet{padding:2.2rem 1.1rem 1.4rem; box-shadow:5px 5px 0 var(--ink);}
+  }
+  @media (max-width:400px){.logo{font-size:1.05rem;}}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="../"><img src="../logo.png" alt="" width="38" height="38"><span>RED <b>FOX</b> RECORDS</span></a>
+    <div class="langs" role="group" aria-label="Language / Idioma">
+      <button type="button" data-set="en" aria-pressed="true" aria-label="English">EN</button>
+      <button type="button" data-set="pt" aria-pressed="false" aria-label="Português">PT</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <h1><span data-l="en">Send us <em>your song</em></span><span data-l="pt">Manda a <em>sua música</em></span></h1>
+    <p><span data-l="en">Independent artists are welcome. We listen to every submission and pick songs that fit the ones around them in the playlist.</span><span data-l="pt">Artista independente é bem-vindo. A gente ouve tudo o que chega e escolhe as músicas que combinam com as outras da playlist.</span></p>
+    <p class="free"><span data-l="en">Submission is free. Placement is never sold or guaranteed.</span><span data-l="pt">Enviar é de graça. Lugar em playlist não se vende nem se garante.</span></p>
+    <p class="small"><span data-l="en">Not sure where your song fits? <a href="../#releases">See the playlists</a>.</span><span data-l="pt">Não sabe onde a sua música entra? <a href="../#releases">Veja as playlists</a>.</span></p>
+  </div>
+
+  <div class="sheet" id="result">
+    <form id="form" method="post" action="https://redfoxberlin.rigoland.nl/submit/send.php">
+      <div id="problem" role="alert" tabindex="-1" hidden></div>
+
+      <div class="f">
+        <label class="t" for="band"><span data-l="en">Band or artist name</span><span data-l="pt">Nome da banda ou artista</span></label>
+        <input type="text" id="band" name="band" maxlength="120" autocomplete="organization" required>
+      </div>
+      <div class="f">
+        <label class="t" for="song"><span data-l="en">Link to the song</span><span data-l="pt">Link da música</span></label>
+        <span class="hint" id="song-h"><span data-l="en">Spotify, YouTube, Bandcamp or another streaming link.</span><span data-l="pt">Spotify, YouTube, Bandcamp ou outro link de streaming.</span></span>
+        <input type="text" id="song" name="song" maxlength="500" inputmode="url" autocapitalize="none" spellcheck="false" aria-describedby="song-h" required>
+      </div>
+      <div class="f">
+        <label class="t" for="email"><span data-l="en">Your email</span><span data-l="pt">Seu e-mail</span></label>
+        <span class="hint" id="email-h"><span data-l="en">Only so we can write back to you.</span><span data-l="pt">Só para a gente poder te responder.</span></span>
+        <input type="email" id="email" name="email" maxlength="200" autocomplete="email" aria-describedby="email-h" required>
+      </div>
+      <div class="f">
+        <label class="t" for="social"><span data-l="en">Social media (optional)</span><span data-l="pt">Redes sociais (opcional)</span></label>
+        <span class="hint" id="social-h"><span data-l="en">Instagram, TikTok, website. One per line.</span><span data-l="pt">Instagram, TikTok, site. Um por linha.</span></span>
+        <textarea id="social" name="social" maxlength="600" rows="2" autocapitalize="none" spellcheck="false" aria-describedby="social-h"></textarea>
+      </div>
+      <div class="f">
+        <label class="t" for="about"><span data-l="en">About the band</span><span data-l="pt">Sobre a banda</span></label>
+        <span class="hint" id="about-h"><span data-l="en">Where you're from, who plays, what the song is about. A few lines are enough.</span><span data-l="pt">De onde vocês são, quem toca, do que fala a música. Algumas linhas bastam.</span></span>
+        <textarea id="about" name="about" maxlength="2000" rows="5" aria-describedby="about-h" required></textarea>
+      </div>
+      <div class="f">
+        <label class="check" for="human"><input type="checkbox" id="human" name="human" value="yes" required><span><span data-l="en">Real people wrote or performed this song. It was not fully generated by AI.</span><span data-l="pt">Esta música foi feita por gente de verdade. Não foi gerada inteira por IA.</span></span></label>
+      </div>
+
+      <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="lang" id="lang" value="en">
+      <input type="hidden" name="elapsed" id="elapsed" value="">
+
+      <button class="send" id="send" type="submit"><span data-l="en">Send song</span><span data-l="pt">Enviar música</span></button>
+      <p class="legal"><span data-l="en">We use what you send only to listen and to reply. See the <a href="../privacy/#submit">privacy policy</a>.</span><span data-l="pt">Usamos o que você enviar só para ouvir e responder. Veja a <a href="../privacy/#submit">política de privacidade</a> (em inglês).</span></p>
+    </form>
+
+    <div id="done" tabindex="-1" hidden>
+      <h2><span data-l="en">Your song arrived</span><span data-l="pt">Sua música chegou</span></h2>
+      <p><span data-l="en">Thank you for sending it. We'll listen, and if it fits one of our playlists we'll write to you. We can't always reply to everyone.</span><span data-l="pt">Obrigado por enviar. A gente vai ouvir e, se combinar com uma das playlists, escreve para você. Nem sempre dá para responder a todo mundo.</span></p>
+      <a class="send" href="../#releases"><span data-l="en">Explore playlists</span><span data-l="pt">Ver as playlists</span></a>
+    </div>
+  </div>
+</main>
+
+<footer>© Red Fox Records<br><a href="../impressum/">Impressum</a> · <a href="../privacy/">Privacy</a></footer>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const T = {
+    en:{ band:"Enter the band or artist name.", song:"Paste a full link, for example https://open.spotify.com/track/…", email:"Check the email address.",
+         about:"Write a few lines about the band, with no more than 5 links.", human:"Tick this box to send the song.",
+         invalid:"Something is missing. Check the fields marked in red.", limit:"We've received too many submissions for now. Please try again later.",
+         error:"Your song wasn't sent. Check your connection and try again. What you wrote is still here.", sending:"Sending…" },
+    pt:{ band:"Escreva o nome da banda ou artista.", song:"Cole o link completo, por exemplo https://open.spotify.com/track/…", email:"Confira o e-mail.",
+         about:"Escreva algumas linhas sobre a banda, com no máximo 5 links.", human:"Marque esta caixa para enviar a música.",
+         invalid:"Falta alguma coisa. Confira os campos marcados em vermelho.", limit:"Recebemos envios demais por agora. Tente de novo mais tarde.",
+         error:"Sua música não foi enviada. Confira a conexão e tente de novo. O que você escreveu continua aqui.", sending:"Enviando…" }
+  };
+  const form = $('form'), FIELDS = ['band','song','email','about','human'], start = Date.now();
+  const q = new URLSearchParams(location.search);
+  let lang = q.get('lang') || (/^pt/i.test(navigator.language || '') ? 'pt' : 'en');
+  let problem = null;
+
+  function setLang(l){
+    lang = l === 'pt' ? 'pt' : 'en';
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    document.title = (lang === 'pt' ? 'Envie sua música' : 'Submit your music') + ' · Red Fox Records';
+    $('lang').value = lang;
+    document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === lang));
+    FIELDS.forEach(f => { const e = $(f + '-e'); if (e) e.textContent = T[lang][f]; });
+    if (problem) $('problem').textContent = T[lang][problem];
+  }
+  function mark(f, bad){
+    const el = $(f), old = $(f + '-e'), base = $(f + '-h') ? f + '-h' : '';
+    if (old) old.remove();
+    el.removeAttribute('aria-invalid');
+    base ? el.setAttribute('aria-describedby', base) : el.removeAttribute('aria-describedby');
+    if (!bad) return;
+    const e = document.createElement('span');
+    e.className = 'err'; e.id = f + '-e'; e.textContent = T[lang][f];
+    el.closest('.f').appendChild(e);
+    el.setAttribute('aria-invalid', 'true');
+    el.setAttribute('aria-describedby', (base + ' ' + e.id).trim());
+  }
+  function show(p){
+    problem = p;
+    $('problem').hidden = !p;
+    $('problem').textContent = p ? T[lang][p] : '';
+  }
+  function fail(bad){
+    FIELDS.forEach(f => mark(f, bad.includes(f)));
+    show('invalid');
+    const first = FIELDS.find(f => bad.includes(f));
+    (first ? $(first) : $('problem')).focus();
+  }
+  function done(){
+    form.hidden = true; $('done').hidden = false;
+    $('done').focus({preventScroll:true});
+    $('result').scrollIntoView({block:'center'});
+  }
+  function check(f){
+    const v = $(f).value.trim();
+    if (f === 'human') return $('human').checked;
+    if (f === 'email') return v !== '' && $('email').validity.valid;
+    if (f === 'song') return /^(https?:\/\/)?[^\s\/:]+\.[^\s\/]+/i.test(v) && !/\s/.test(v);
+    return v !== '';
+  }
+
+  document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
+  FIELDS.forEach(f => $(f).addEventListener('input', () => { if ($(f + '-e') && check(f)) mark(f, false); }));
+  form.noValidate = true;
+  setLang(lang);
+
+  // Volta de um envio feito sem JavaScript
+  const r = q.get('r');
+  if (r === 'ok') done(); else if (r && T.en[r]) show(r);
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const bad = FIELDS.filter(f => !check(f));
+    if (bad.length) return fail(bad);
+    FIELDS.forEach(f => mark(f, false));
+    show(null);
+    $('elapsed').value = Math.floor((Date.now() - start) / 1000);
+    const btn = $('send'), label = btn.innerHTML;
+    btn.disabled = true; btn.textContent = T[lang].sending;
+    try {
+      const res = await fetch(form.action, { method:'POST', body:new FormData(form), headers:{Accept:'application/json'} });
+      const d = await res.json();
+      if (d.result === 'ok') return done();
+      if (d.result === 'invalid') return fail(d.fields);
+      show(d.result === 'limit' ? 'limit' : 'error'); $('problem').focus();
+    } catch (_) {
+      show('error'); $('problem').focus();
+    } finally {
+      btn.disabled = false; btn.innerHTML = label;
+    }
+  });
+})();
+</script>
+</body>
+</html>
