@@ -5,7 +5,7 @@
    app-tarde-<onde> (já contado como preso, mas saiu depois, em até 60 s), instalar, navegador, web, youtube */
 (function(){
   var cfg = window.RF, ua = navigator.userAgent || "", src = "";
-  var en = /^en/i.test(document.documentElement.lang);
+  var lang = document.documentElement.lang, en = /^en/i.test(lang), de = /^de/i.test(lang);
   var isAndroid = /Android/i.test(ua), isIOS = /iPhone|iPad|iPod/i.test(ua), mobile = isAndroid || isIOS;
   var app = /Instagram/i.test(ua) ? "ig" : /FBAN|FBAV|FB_IAB/i.test(ua) ? "fb" : /musical_ly|TikTok|Bytedance/i.test(ua) ? "tt" : "";
   var where = (app || "browser") + "-" + (isAndroid ? "android" : isIOS ? "ios" : "desktop");
@@ -27,10 +27,11 @@
     var here = location.host + location.pathname + (src ? "?s=" + src : "");
     var ext = document.createElement("a");
     ext.className = "play"; ext.id = "ext"; ext.style.marginTop = ".8rem"; ext.style.textAlign = "center";
-    ext.textContent = en ? "Open in my browser" : "Abrir no meu navegador";
+    ext.textContent = de ? "In meinem Browser öffnen" : en ? "Open in my browser" : "Abrir no meu navegador";
     ext.href = isAndroid ? "intent://" + here + "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end" : "x-safari-https://" + here;
     ext.addEventListener("click", function(){ stuckAt = 0; count("navegador"); });
-    tip.innerHTML = en ? "Spotify didn't open? If you don't have the app, install it below. If you do, continue in your phone's browser, then tap Listen again. Or tap the three dots in the corner and choose <b>Open in browser</b>."
+    tip.innerHTML = de ? "Spotify ging nicht auf? Wenn du die App nicht hast, installiere sie unten. Wenn doch, mach im Browser deines Handys weiter und tippe noch einmal. Oder tippe auf die drei Punkte in der Ecke und wähle <b>Im Browser öffnen</b>."
+                       : en ? "Spotify didn't open? If you don't have the app, install it below. If you do, continue in your phone's browser, then tap Listen again. Or tap the three dots in the corner and choose <b>Open in browser</b>."
                        : "O Spotify não abriu? Se você não tem o app, instale abaixo. Se tem, continue no navegador do celular e toque em Ouvir de novo. Ou toque nos três pontinhos no canto e escolha <b>Abrir no navegador</b>.";
     tip.appendChild(ext);
   }
@@ -39,7 +40,7 @@
   if(mobile){
     inst = document.createElement("a");
     inst.className = "play"; inst.id = "instalar"; inst.style.marginTop = ".8rem"; inst.style.textAlign = "center";
-    inst.textContent = en ? "Install Spotify" : "Instalar o Spotify";
+    inst.textContent = de ? "Spotify installieren" : en ? "Install Spotify" : "Instalar o Spotify";
     inst.href = isAndroid ? "intent://details?id=com.spotify.music#Intent;scheme=market;package=com.android.vending;end" : "https://apps.apple.com/app/id324684580";
     inst.addEventListener("click", function(){ stuckAt = 0; count("instalar"); });
     if(app) tip.insertBefore(inst, ext);
